@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: payintel-service
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Placeholder blocks wired up in later phases:
+#   opensearch:  (weeks 3-4)  connection + index settings
+#   spring.ai:   (weeks 3-6)  chat model, embedding model, vector store
+#   spring.kafka:(week 9)     bootstrap servers, consumer group

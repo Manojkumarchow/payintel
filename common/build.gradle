@@ -1,0 +1,10 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Shared DTOs and (later) protobuf definitions used across services'
+
+dependencies {
+    // Kept intentionally light. Domain records here are plain Java with no Spring
+    // dependency so any service can depend on this module cheaply.
+}

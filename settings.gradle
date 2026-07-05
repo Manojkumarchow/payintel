@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'payintel'
+
+include 'common'
+include 'payintel-service'
+include 'transaction-service'
+include 'merchant-risk-service'

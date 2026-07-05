@@ -1,0 +1,31 @@
+plugins {
+    // Applied per-module; declared here so every module inherits the same version.
+    id 'org.springframework.boot' version '4.1.0' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'com.payintel'
+    version = '0.0.1-SNAPSHOT'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        // Bill of materials: aligns every Spring Boot managed dependency to 4.1.0
+        // without needing the io.spring.dependency-management plugin.
+        implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+}
